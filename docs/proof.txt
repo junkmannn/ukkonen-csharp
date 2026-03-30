@@ -1,0 +1,42 @@
+== Proof Part 1 ==
+
+Suppose we have a string ABCB where A, B and C are sequences of characters.
+A and C can be the empty sequence, but B must contain at least one character.
+Suppose the tree is a proper suffix tree up to ABC.
+Then it means the last B is matched... (some missing terminology here)
+
+Now suppose some character x is appended, ABCB -> ABCBx.
+Suppose Bx cannot be matched.
+Then Bx and all its suffixes must be created.
+
+The claim is that if some suffix of Bx (let's call it B'x) already exists, then x must be the first character of the edge.
+
+Case 1: C is not the empty sequence
+Indeed, x must be the first character of the edge, because there exists another sequence B'y where y is the first character
+of C. x must be different than y, otherwise Bx would have been matched.
+
+Case 2: C is the empty sequence
+Same as above. But in this case y is the first character of B.
+
+-------
+
+== Proof Part 2 ==
+
+now the tricky case is when the mismatch happens deep into the "overlap"
+i.e. xxxabcdey|cdey|cdey|...|cd ?!
+
+
+Suppose we have a string ABB+B' where A, B and B' are sequences of characters.
+A can be the empty sequence, but B and B' must contain at least one character.
+B' must be a prefix of B.
+Suppose the tree is a proper suffix tree up to AB.
+Then it means B+B' is matched.
+
+Now suppose some character x is appended, ABB+B' -> ABB+B'x.
+Suppose B+B'x cannot be matched.
+Then B+B'x and all its suffixes must be created.
+
+The claim is that if some suffix of B+B'x already exists, then x must be the first character of the edge.
+
+Clearly, if such suffix were to exist, it would be a suffix of B'x (let's call it B''x).
+We know there must also be a sequence B''y, where y is the character that would have allowed B+B'y to be a match.
